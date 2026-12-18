@@ -1,5 +1,14 @@
 [
     {
+        "UpdateStageName": "Clear Old Console Log",
+        "UpdateStageDescription": "AMP reads MelonLoader/Latest.log as the console; the old one would show Ready too early",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"rm -f \\\"{{$FullBaseDir}}MelonLoader/Latest.log\\\"\"",
+        "SkipOnFailure": true
+    },
+    {
         "UpdateStageName": "Clear Cpp2IL Cache",
         "UpdateStageDescription": "Stale Cpp2IL output after a game update breaks IL2CPP startup; it is rebuilt on launch",
         "UpdateSourcePlatform": "Linux",
