@@ -28,7 +28,7 @@ App.ExecutableLinux=/usr/bin/xvfb-run
 App.WorkingDir=3164500
 App.LinuxCommandLineArgs=-a wine "./Schedule I.exe"
 App.WindowsCommandLineArgs=
-App.CommandLineArgs={{$PlatformArgs}} -batchmode -nographics -logFile - --dedicated-server --stdio-console {{SteamGSAnonymous}}{{$FormattedArgs}} {{CustomArgs}}
+App.CommandLineArgs={{$PlatformArgs}} -batchmode -nographics -logFile - --dedicated-server --stdio-console {{RequireAuth}}{{SteamGSAnonymous}}{{$FormattedArgs}} {{CustomArgs}}
 App.UseLinuxIOREDIR=False
 App.AppSettings={}
 App.EnvironmentVariables={"SteamAppId":"3164500","SteamGameId":"3164500","WINEPREFIX":"{{$FullRootDir}}.wine","WINEARCH":"win64","WINEDEBUG":"-all","WINEDLLOVERRIDES":"version=n,b;steam_api64=n,b;steamclient64=n,b;tier0_s64=n,b;vstdlib_s64=n,b;steamclient=n,b;tier0_s=n,b;vstdlib_s=n,b"}

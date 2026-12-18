@@ -1,0 +1,196 @@
+[
+    {
+        "DisplayName": "Game Port",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "game,port",
+        "FieldName": "$GamePort",
+        "InputType": "number",
+        "ParamFieldName": "$GamePort",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {},
+        "Hidden": true,
+        "ExcludeFromImport": true
+    },
+    {
+        "DisplayName": "Query Port",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "",
+        "Keywords": "query,port",
+        "FieldName": "$QueryPort",
+        "InputType": "number",
+        "ParamFieldName": "$QueryPort",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {},
+        "Hidden": true,
+        "ExcludeFromImport": true
+    },
+    {
+        "DisplayName": "Server Name",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "Name shown to players",
+        "Keywords": "server,name",
+        "FieldName": "ServerName",
+        "InputType": "text",
+        "ParamFieldName": "server-name",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "AMP Schedule I Server",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Server Password",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "Password players need to join. Empty = no password",
+        "Keywords": "server,password",
+        "FieldName": "ServerPassword",
+        "InputType": "password",
+        "ParamFieldName": "server-password",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "",
+        "EnumValues": {},
+        "SkipIfEmpty": true
+    },
+    {
+        "DisplayName": "Max Players",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "Maximum number of players",
+        "Keywords": "max,players",
+        "FieldName": "MaxPlayers",
+        "InputType": "number",
+        "ParamFieldName": "max-players",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "16",
+        "EnumValues": {},
+        "MinValue": "1"
+    },
+    {
+        "DisplayName": "Messaging Backend",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "How the mod sends its own messages between server and clients",
+        "Keywords": "messaging,backend",
+        "FieldName": "MessagingBackend",
+        "InputType": "enum",
+        "ParamFieldName": "messaging-backend",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "steam_networking_sockets",
+        "EnumValues": {
+            "steam_networking_sockets": "Steam Networking Sockets",
+            "fishnet_rpc": "FishNet RPC"
+        }
+    },
+    {
+        "DisplayName": "Auth Provider",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "How players are authenticated",
+        "Keywords": "auth,provider",
+        "FieldName": "AuthProvider",
+        "InputType": "enum",
+        "ParamFieldName": "auth-provider",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "steam_game_server",
+        "EnumValues": {
+            "steam_game_server": "Steam game server",
+            "steam_web_api": "Steam Web API",
+            "none": "None"
+        }
+    },
+    {
+        "DisplayName": "Require Authentication",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "Players must pass authentication to join",
+        "Keywords": "require,authentication",
+        "FieldName": "RequireAuth",
+        "InputType": "checkbox",
+        "ParamFieldName": "RequireAuth",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "--require-auth ",
+        "EnumValues": {
+            "False": "",
+            "True": "--require-auth "
+        }
+    },
+    {
+        "DisplayName": "Anonymous Steam Game Server",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "Log the Steam game server in anonymously (no game server token needed)",
+        "Keywords": "anonymous,steam,game,server",
+        "FieldName": "SteamGSAnonymous",
+        "InputType": "checkbox",
+        "ParamFieldName": "SteamGSAnonymous",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "--steam-gs-anonymous ",
+        "EnumValues": {
+            "False": "",
+            "True": "--steam-gs-anonymous "
+        }
+    },
+    {
+        "DisplayName": "Target Frame Rate",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "Server tick/frame rate cap",
+        "Keywords": "target,frame,rate",
+        "FieldName": "TargetFrameRate",
+        "InputType": "number",
+        "ParamFieldName": "target-framerate",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "60",
+        "EnumValues": {},
+        "MinValue": "10"
+    },
+    {
+        "DisplayName": "Game Runtime",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Updates:update:2",
+        "Description": "Mono uses Steam's 'alternate' branch, IL2CPP the normal branch; players must use the same. Run Update after switching. Saves may not carry over between runtimes",
+        "Keywords": "game,runtime",
+        "FieldName": "GameRuntime",
+        "InputType": "enum",
+        "ParamFieldName": "GameRuntime",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "alternate",
+        "EnumValues": {
+            "alternate": "Mono (default)",
+            "public": "IL2CPP"
+        }
+    },
+    {
+        "DisplayName": "S1DS Version",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Updates:update:2",
+        "Description": "DedicatedServerMod release tag to install, e.g. v1.1.7. Empty = latest. Run Update after changing",
+        "Keywords": "s1ds,version",
+        "FieldName": "S1DSVersion",
+        "InputType": "text",
+        "ParamFieldName": "S1DSVersion",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {},
+        "Placeholder": "v1.1.7"
+    },
+    {
+        "DisplayName": "MelonLoader Version",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Updates:update:2",
+        "Description": "MelonLoader release tag to install. Do not use 0.7.1 (unsupported by the mod). Run Update after changing",
+        "Keywords": "melonloader,version",
+        "FieldName": "MelonLoaderVersion",
+        "InputType": "text",
+        "ParamFieldName": "MelonLoaderVersion",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "v0.7.2",
+        "EnumValues": {},
+        "Placeholder": "v0.7.2"
+    }
+]
