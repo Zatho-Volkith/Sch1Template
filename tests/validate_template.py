@@ -7,7 +7,8 @@ Purpose: catch mistakes before AMP loads the template. It checks that:
   - every UpdateSourceConditionSetting names a setting, and its
     UpdateSourceConditionValue is one of that setting's options,
   - every *PortRef in the .kvp names a port in the ports file,
-  - the .kvp uses CRLF line endings (AMP skips it otherwise).
+  - the .kvp uses CRLF line endings (AMP skips it otherwise),
+  - the repo root has manifest.json with "repotype": "AppTemplates".
 
 Usage: python3 tests/validate_template.py <template_dir> <name>
 Prints one line per problem; exit code 0 means no problems.
@@ -58,6 +59,11 @@ def check(template_dir, name):
         raw = f.read()
     if raw.count(b"\n") != raw.count(b"\r\n"):
         problems.append(f"{name}.kvp must use CRLF line endings")
+
+    # AMP ignores a repository without a manifest.json saying it holds app templates.
+    repo_manifest = load_json(os.path.join(template_dir, "manifest.json"), problems)
+    if repo_manifest is not None and repo_manifest.get("repotype") != "AppTemplates":
+        problems.append('manifest.json must have "repotype": "AppTemplates"')
 
     # Load the config manifest and every file the kvp includes or names.
     config = load_json(os.path.join(template_dir, name + "config.json"), problems) or []

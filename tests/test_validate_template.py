@@ -93,6 +93,11 @@ class FixtureTests(unittest.TestCase):
             f.write(text.replace("\r\n", "\n"))
         self.assertReported("CRLF")
 
+    def test_repo_manifest_required(self):
+        # AMP only loads repositories whose manifest.json says repotype AppTemplates.
+        os.remove(os.path.join(self.dir, "manifest.json"))
+        self.assertReported("manifest.json")
+
     def test_port_ref_must_exist(self):
         with open(self.path(".kvp")) as f:
             text = f.read()
