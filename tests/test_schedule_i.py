@@ -74,7 +74,10 @@ class ConsoleTests(unittest.TestCase):
         # Wine sends no stdout to AMP, so output comes from MelonLoader's log; input stays stdin.
         k = kvp()
         self.assertEqual(k["App.TailLogFilePath"], "{{$FullBaseDir}}MelonLoader/Latest.log")
-        self.assertEqual(k["App.AdminMethod"], "STDIO")
+        # STDIO ignores TailLogFilePath; TailLogFile still writes typed input to stdin
+        # when the console is writable (as miscreated/wreckfest do under Wine).
+        self.assertEqual(k["App.AdminMethod"], "TailLogFile")
+        self.assertEqual(k["App.HasWriteableConsole"], "True")
 
     def test_hideconsole_flag(self):
         # With this flag stdin reached the mod's console (shutdown worked) under Wine.
