@@ -31,7 +31,7 @@ App.WindowsCommandLineArgs=
 App.CommandLineArgs={{$PlatformArgs}} -batchmode -nographics -logFile - --dedicated-server --stdio-console --melonloader.hideconsole {{RequireAuth}}{{SteamGSAnonymous}}{{$FormattedArgs}} {{CustomArgs}}
 App.UseLinuxIOREDIR=False
 App.AppSettings={}
-App.EnvironmentVariables={"SteamAppId":"3164500","SteamGameId":"3164500","WINEPREFIX":"{{$FullRootDir}}.wine","WINEARCH":"win64","WINEDEBUG":"-all","WINEDLLOVERRIDES":"version=n,b;steam_api64=n,b;steamclient64=n,b;tier0_s64=n,b;vstdlib_s64=n,b;steamclient=n,b;tier0_s=n,b;vstdlib_s=n,b"}
+App.EnvironmentVariables={"SteamAppId":"3164500","SteamGameId":"3164500","WINEPREFIX":"{{$FullRootDir}}.wine","WINEARCH":"win64","WINEDEBUG":"-all","WINEDLLOVERRIDES":"version=n,b;steam_api64=n,b;steamclient64=n,b;tier0_s64=n,b;vstdlib_s64=n,b;steamclient=n,b;tier0_s=n,b;vstdlib_s=n,b;winedbg.exe=d"}
 App.CommandLineParameterFormat=--{0} "{1}"
 App.CommandLineParameterDelimiter= 
 App.ExitMethod=String

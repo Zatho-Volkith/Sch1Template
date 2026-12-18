@@ -1,5 +1,14 @@
 [
     {
+        "UpdateStageName": "End Leftover Wine Processes",
+        "UpdateStageDescription": "A forced stop can leave the game running under Wine, holding the port; end anything left in this instance's own Wine prefix",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" wineserver -k; sleep 2; true\"",
+        "SkipOnFailure": true
+    },
+    {
         "UpdateStageName": "Clear Old Console Log",
         "UpdateStageDescription": "AMP reads MelonLoader/Latest.log as the console; the old one would show Ready too early",
         "UpdateSourcePlatform": "Linux",

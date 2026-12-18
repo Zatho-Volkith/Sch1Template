@@ -54,6 +54,12 @@ class ModuleTests(unittest.TestCase):
         # Game needs an owning account; closest analogues force the login prompt.
         self.assertEqual(kvp()["App.SteamForceLoginPrompt"], "True")
 
+    def test_wine_debugger_disabled(self):
+        # The game page-faults while quitting after the save; with winedbg enabled Wine
+        # waits in the debugger forever, so Stop always hit the timeout.
+        env = json.loads(kvp()["App.EnvironmentVariables"])
+        self.assertIn("winedbg.exe=d", env["WINEDLLOVERRIDES"].split(";"))
+
     def test_no_bat_launch(self):
         for key, value in kvp().items():
             self.assertNotIn(".bat", value, key)
@@ -101,6 +107,12 @@ class ConsoleTests(unittest.TestCase):
         found = [s for s in load("start.json")
                  if "Latest.log" in s.get("UpdateSourceArgs", "") and "rm " in s["UpdateSourceArgs"]]
         self.assertTrue(found)
+
+    def test_leftover_wine_killed_before_start(self):
+        # AMP's force-stop left the game + winedbg running, holding the game port.
+        found = [s for s in load("start.json") if "wineserver -k" in s.get("UpdateSourceArgs", "")]
+        self.assertTrue(found)
+        self.assertIn("WINEPREFIX", found[0]["UpdateSourceArgs"])
 
     def test_ready_regex_matches_real_line(self):
         self.assertTrue(dotnet_regex("Console.AppReadyRegex").match(READY_LINE))
