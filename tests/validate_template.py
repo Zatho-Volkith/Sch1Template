@@ -3,7 +3,7 @@
 Purpose: catch mistakes before AMP loads the template. It checks that:
   - the template's files exist and their JSON parses,
   - every {{Placeholder}} names a setting in the config manifest
-    (or is an AMP built-in: starts with '$', or is CustomArgs),
+    (or is an AMP built-in: starts with '$'),
   - every UpdateSourceConditionSetting names a setting, and its
     UpdateSourceConditionValue is one of that setting's options,
   - every *PortRef in the .kvp names a port in the ports file.
@@ -18,7 +18,7 @@ import sys
 
 PLACEHOLDER = re.compile(r"\{\{([^}]+)\}\}")
 INCLUDE = re.compile(r"@IncludeJson\[([^\]]+)\]")
-BUILTINS = {"CustomArgs"}
+BUILTINS = set()  # CustomArgs is NOT built in: templates define it as a setting
 
 
 def read_kvp(path):

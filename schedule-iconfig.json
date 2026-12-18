@@ -192,5 +192,18 @@
         "DefaultValue": "v0.7.2",
         "EnumValues": {},
         "Placeholder": "v0.7.2"
+    },
+    {
+        "DisplayName": "Custom Arguments",
+        "Category": "Schedule I:storefront",
+        "Subcategory": "Server:dns:1",
+        "Description": "Extra launch arguments added to the end of the command line. Leave empty unless you know you need them",
+        "Keywords": "custom,arguments,args,launch",
+        "FieldName": "CustomArgs",
+        "InputType": "text",
+        "ParamFieldName": "CustomArgs",
+        "IncludeInCommandLine": false,
+        "DefaultValue": "",
+        "EnumValues": {}
     }
 ]

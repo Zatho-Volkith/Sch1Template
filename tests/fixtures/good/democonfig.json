@@ -1,4 +1,28 @@
 [
-    {"DisplayName": "Branch", "FieldName": "Branch", "InputType": "enum", "ParamFieldName": "Branch", "DefaultValue": "public", "EnumValues": {"public": "Public", "beta": "Beta"}},
-    {"DisplayName": "Version", "FieldName": "Version", "InputType": "text", "ParamFieldName": "Version", "DefaultValue": "", "EnumValues": {}}
+    {
+        "DisplayName": "Branch",
+        "FieldName": "Branch",
+        "InputType": "enum",
+        "ParamFieldName": "Branch",
+        "DefaultValue": "public",
+        "EnumValues": {
+            "public": "Public",
+            "beta": "Beta"
+        }
+    },
+    {
+        "DisplayName": "Version",
+        "FieldName": "Version",
+        "InputType": "text",
+        "ParamFieldName": "Version",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Custom",
+        "FieldName": "CustomArgs",
+        "InputType": "text",
+        "DefaultValue": "",
+        "EnumValues": {}
+    }
 ]

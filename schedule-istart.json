@@ -16,7 +16,7 @@
         "UpdateSourcePlatform": "Linux",
         "UpdateSource": "Executable",
         "UpdateSourceData": "/bin/bash",
-        "UpdateSourceArgs": "-c \"f=\\\"{{$FullBaseDir}}UserData/server_config.toml\\\"; [ -f \\\"$f\\\" ] && sed -i -E 's/^([[:space:]]*serverPort[[:space:]]*=[[:space:]]*).*/\\\\1{{$GamePort}}/' \\\"$f\\\"; true\"",
+        "UpdateSourceArgs": "-c \"f=\\\"{{$FullBaseDir}}UserData/server_config.toml\\\"; [ -f \\\"$f\\\" ] && sed -i -E 's/^([[:space:]]*serverPort[[:space:]]*=[[:space:]]*).*/\\1{{$GamePort}}/' \\\"$f\\\"; true\"",
         "SkipOnFailure": true
     }
 ]

@@ -61,6 +61,12 @@ class FixtureTests(unittest.TestCase):
         self.save("updates.json", stages)
         self.assertReported("NoSuchField")
 
+    def test_custom_args_must_be_defined(self):
+        # CustomArgs is not an AMP built-in: each template defines it as a setting.
+        config = [c for c in self.load("config.json") if c["FieldName"] != "CustomArgs"]
+        self.save("config.json", config)
+        self.assertReported("CustomArgs")
+
     def test_condition_value_must_be_enum_key(self):
         stages = self.load("updates.json")
         stages[1]["UpdateSourceConditionValue"] = "nope"

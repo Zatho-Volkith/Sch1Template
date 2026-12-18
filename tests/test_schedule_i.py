@@ -48,6 +48,10 @@ class ModuleTests(unittest.TestCase):
         # Names/passwords with spaces must reach the game as one argument.
         self.assertIn('"{1}"', kvp()["App.CommandLineParameterFormat"])
 
+    def test_steam_login_prompt_forced(self):
+        # Game needs an owning account; closest analogues force the login prompt.
+        self.assertEqual(kvp()["App.SteamForceLoginPrompt"], "True")
+
     def test_no_bat_launch(self):
         for key, value in kvp().items():
             self.assertNotIn(".bat", value, key)
@@ -85,6 +89,13 @@ class StageTests(unittest.TestCase):
                      and other in s.get("UpdateSourceArgs", "")
                      and "rm " in s.get("UpdateSourceArgs", "")]
             self.assertTrue(found, f"no stage removes {other} for {runtime}")
+
+    def test_port_sed_backreference(self):
+        # AMP passes backslashes through unchanged (only \" is unescaped), so the
+        # sed back-reference must be a single backslash in the decoded args.
+        stage = next(x for x in load("start.json") if x["UpdateStageName"] == "Apply Game Port")
+        self.assertIn("/\\1{{$GamePort}}/", stage["UpdateSourceArgs"])
+        self.assertNotIn("\\\\1", stage["UpdateSourceArgs"])
 
     def test_il2cpp_only_stages(self):
         stages = load("updates.json") + load("start.json")
