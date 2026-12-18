@@ -7,6 +7,7 @@ general consistency check in validate_template.py.
 import json
 import os
 import re
+import subprocess
 import sys
 import unittest
 
@@ -71,13 +72,25 @@ PLAYER_JOIN = "[01:40:00.000] [DedicatedServerHost] Player joined: Bob Smith (Cl
 
 class ConsoleTests(unittest.TestCase):
     def test_console_reads_melonloader_log(self):
-        # Wine sends no stdout to AMP, so output comes from MelonLoader's log; input stays stdin.
+        # Under Wine the game's stdout never reaches AMP, and TailLogFile mode can't write
+        # to stdin (Stop's "shutdown" failed). So: STDIO mode, and the launcher prints the
+        # MelonLoader log to stdout with tail -F, then execs the game so stdin reaches it.
         k = kvp()
-        self.assertEqual(k["App.TailLogFilePath"], "{{$FullBaseDir}}MelonLoader/Latest.log")
-        # STDIO ignores TailLogFilePath; TailLogFile still writes typed input to stdin
-        # when the console is writable (as miscreated/wreckfest do under Wine).
-        self.assertEqual(k["App.AdminMethod"], "TailLogFile")
-        self.assertEqual(k["App.HasWriteableConsole"], "True")
+        self.assertEqual(k["App.AdminMethod"], "STDIO")
+        self.assertEqual(k["App.ExecutableLinux"], "/bin/bash")
+        args = k["App.LinuxCommandLineArgs"]
+        self.assertIn("tail -n +1 -F --pid=$$", args)
+        self.assertIn("MelonLoader/Latest.log", args)
+        self.assertIn("exec xvfb-run -a wine", args)
+
+    def test_launcher_is_valid_bash(self):
+        # AMP unescapes only \" inside a quoted argument; check the result parses as bash.
+        args = kvp()["App.LinuxCommandLineArgs"]
+        match = re.match(r'^-c "(.*)" amp-launch$', args)
+        self.assertIsNotNone(match, args)
+        script = match.group(1).replace('\\"', '"').replace("{{$FullBaseDir}}", "/AMP/x/")
+        result = subprocess.run(["bash", "-n", "-c", script], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_hideconsole_flag(self):
         # With this flag stdin reached the mod's console (shutdown worked) under Wine.
