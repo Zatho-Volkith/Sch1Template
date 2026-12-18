@@ -1,0 +1,16 @@
+[
+    {
+        "Protocol": "Both",
+        "Port": 38465,
+        "Ref": "GamePort",
+        "Name": "Game Port",
+        "Description": "Game traffic (UDP) and the mod's status query (TCP)"
+    },
+    {
+        "Protocol": "UDP",
+        "Port": 27016,
+        "Ref": "QueryPort",
+        "Name": "Steam Query Port",
+        "Description": "Steam server query traffic (used with Steam game server authentication)"
+    }
+]
