@@ -97,6 +97,17 @@ class StageTests(unittest.TestCase):
         self.assertIn("/\\1{{$GamePort}}/", stage["UpdateSourceArgs"])
         self.assertNotIn("\\\\1", stage["UpdateSourceArgs"])
 
+    def test_download_folders_created_first(self):
+        # GithubRelease fails with "Could not find a part of the path" if the folder is missing.
+        stages = load("updates.json")
+        for i, stage in enumerate(stages):
+            target = stage.get("UpdateSourceTarget", "")
+            if stage["UpdateSource"] != "GithubRelease" or target == "{{$FullBaseDir}}":
+                continue
+            made = [s for s in stages[:i] if s["UpdateSource"] == "CreateDirectory"
+                    and s["UpdateSourceArgs"] == target]
+            self.assertTrue(made, f"no CreateDirectory before download to {target}")
+
     def test_il2cpp_only_stages(self):
         stages = load("updates.json") + load("start.json")
         for s in stages:

@@ -36,6 +36,16 @@
         "SkipOnFailure": false
     },
     {
+        "UpdateStageName": "DedicatedServerMod Folder",
+        "UpdateStageDescription": "The download stage needs its target folder to exist",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}s1ds-mono/",
+        "UpdateSourceConditionSetting": "GameRuntime",
+        "UpdateSourceConditionValue": "alternate",
+        "SkipOnFailure": false
+    },
+    {
         "UpdateStageName": "DedicatedServerMod Download",
         "UpdateStageDescription": "Server mod for the selected runtime, unpacked outside the game folder",
         "UpdateSourcePlatform": "All",
@@ -49,6 +59,16 @@
         "DeleteAfterExtract": true,
         "UpdateSourceConditionSetting": "GameRuntime",
         "UpdateSourceConditionValue": "alternate",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "DedicatedServerMod Folder",
+        "UpdateStageDescription": "The download stage needs its target folder to exist",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateDirectory",
+        "UpdateSourceArgs": "{{$FullRootDir}}s1ds-il2cpp/",
+        "UpdateSourceConditionSetting": "GameRuntime",
+        "UpdateSourceConditionValue": "public",
         "SkipOnFailure": false
     },
     {
