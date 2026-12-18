@@ -6,7 +6,8 @@ Purpose: catch mistakes before AMP loads the template. It checks that:
     (or is an AMP built-in: starts with '$'),
   - every UpdateSourceConditionSetting names a setting, and its
     UpdateSourceConditionValue is one of that setting's options,
-  - every *PortRef in the .kvp names a port in the ports file.
+  - every *PortRef in the .kvp names a port in the ports file,
+  - the .kvp uses CRLF line endings (AMP skips it otherwise).
 
 Usage: python3 tests/validate_template.py <template_dir> <name>
 Prints one line per problem; exit code 0 means no problems.
@@ -51,6 +52,12 @@ def check(template_dir, name):
     if not os.path.exists(kvp_path):
         return [f"missing file: {name}.kvp"]
     kvp = read_kvp(kvp_path)
+
+    # AMP silently skips a .kvp without Windows (CRLF) line endings.
+    with open(kvp_path, "rb") as f:
+        raw = f.read()
+    if raw.count(b"\n") != raw.count(b"\r\n"):
+        problems.append(f"{name}.kvp must use CRLF line endings")
 
     # Load the config manifest and every file the kvp includes or names.
     config = load_json(os.path.join(template_dir, name + "config.json"), problems) or []

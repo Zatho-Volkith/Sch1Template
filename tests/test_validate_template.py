@@ -85,6 +85,14 @@ class FixtureTests(unittest.TestCase):
         self.save("updates.json", stages)
         self.assertEqual(check(self.dir, "demo"), [])
 
+    def test_kvp_needs_crlf_line_endings(self):
+        # All 308 official .kvp files use CRLF; an LF-only .kvp is not listed by AMP.
+        with open(self.path(".kvp"), newline="") as f:
+            text = f.read()
+        with open(self.path(".kvp"), "w", newline="") as f:
+            f.write(text.replace("\r\n", "\n"))
+        self.assertReported("CRLF")
+
     def test_port_ref_must_exist(self):
         with open(self.path(".kvp")) as f:
             text = f.read()
