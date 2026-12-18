@@ -1,0 +1,22 @@
+[
+    {
+        "UpdateStageName": "Clear Cpp2IL Cache",
+        "UpdateStageDescription": "Stale Cpp2IL output after a game update breaks IL2CPP startup; it is rebuilt on launch",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"rm -rf \\\"{{$FullBaseDir}}MelonLoader/Dependencies/Il2CppAssemblyGenerator/Cpp2IL/cpp2il_out\\\"\"",
+        "SkipOnFailure": true,
+        "UpdateSourceConditionSetting": "GameRuntime",
+        "UpdateSourceConditionValue": "public"
+    },
+    {
+        "UpdateStageName": "Apply Game Port",
+        "UpdateStageDescription": "The mod reads its port only from UserData/server_config.toml (created on first start)",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"f=\\\"{{$FullBaseDir}}UserData/server_config.toml\\\"; [ -f \\\"$f\\\" ] && sed -i -E 's/^([[:space:]]*serverPort[[:space:]]*=[[:space:]]*).*/\\\\1{{$GamePort}}/' \\\"$f\\\"; true\"",
+        "SkipOnFailure": true
+    }
+]

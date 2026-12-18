@@ -1,0 +1,131 @@
+[
+    {
+        "UpdateStageName": "SteamCMD Download",
+        "UpdateStageDescription": "Game files (Windows build); branch follows Game Runtime",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "3164500",
+        "UpdateSourceArgs": "3164500",
+        "UpdateSourceVersion": "{{GameRuntime}}",
+        "ForceDownloadPlatform": "Windows",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Steamworks Redist Download",
+        "UpdateStageDescription": "steamclient/tier0/vstdlib DLLs the mod's Steam game server needs, installed into the game folder",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "SteamCMD",
+        "UpdateSourceData": "1007",
+        "UpdateSourceTarget": "3164500",
+        "UpdateSourceArgs": "3164500",
+        "ForceDownloadPlatform": "Windows",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "MelonLoader Download",
+        "UpdateStageDescription": "Mod loader, re-applied every update because Steam validation can remove it",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceArgs": "LavaGang/MelonLoader",
+        "UpdateSourceData": "MelonLoader.x64.zip",
+        "UpdateSourceVersion": "{{MelonLoaderVersion}}",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "DedicatedServerMod Download",
+        "UpdateStageDescription": "Server mod for the selected runtime, unpacked outside the game folder",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceArgs": "ifBars/S1DedicatedServers",
+        "UpdateSourceData": "Mono-Server.zip",
+        "UpdateSourceVersion": "{{S1DSVersion}}",
+        "UpdateSourceTarget": "{{$FullRootDir}}s1ds-mono/",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "UpdateSourceConditionSetting": "GameRuntime",
+        "UpdateSourceConditionValue": "alternate",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "DedicatedServerMod Download",
+        "UpdateStageDescription": "Server mod for the selected runtime, unpacked outside the game folder",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "GithubRelease",
+        "UpdateSourceArgs": "ifBars/S1DedicatedServers",
+        "UpdateSourceData": "Il2cpp_Server.zip",
+        "UpdateSourceVersion": "{{S1DSVersion}}",
+        "UpdateSourceTarget": "{{$FullRootDir}}s1ds-il2cpp/",
+        "UnzipUpdateSource": true,
+        "OverwriteExistingFiles": true,
+        "DeleteAfterExtract": true,
+        "UpdateSourceConditionSetting": "GameRuntime",
+        "UpdateSourceConditionValue": "public",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "DedicatedServerMod Install",
+        "UpdateStageDescription": "Put this runtime's mod DLL in Mods/ and remove the other runtime's DLL",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && mkdir -p Mods && rm -f Mods/DedicatedServerMod_Il2cpp_Server.dll && cp -f \\\"{{$FullRootDir}}s1ds-mono/Mods/DedicatedServerMod_Mono_Server.dll\\\" Mods/\"",
+        "SkipOnFailure": false,
+        "UpdateSourceConditionSetting": "GameRuntime",
+        "UpdateSourceConditionValue": "alternate"
+    },
+    {
+        "UpdateStageName": "DedicatedServerMod Install",
+        "UpdateStageDescription": "Put this runtime's mod DLL in Mods/ and remove the other runtime's DLL",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullBaseDir}}\\\" && mkdir -p Mods && rm -f Mods/DedicatedServerMod_Mono_Server.dll && rm -rf MelonLoader/Il2CppAssemblies && cp -f \\\"{{$FullRootDir}}s1ds-il2cpp/Mods/DedicatedServerMod_Il2cpp_Server.dll\\\" Mods/\"",
+        "SkipOnFailure": false,
+        "UpdateSourceConditionSetting": "GameRuntime",
+        "UpdateSourceConditionValue": "public"
+    },
+    {
+        "UpdateStageName": "Create SteamAppID File",
+        "UpdateStageDescription": "Lets the game find its Steam app id without the Steam client",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "3164500",
+        "UpdateSourceArgs": "{{$FullBaseDir}}steam_appid.txt",
+        "OverwriteExistingFiles": false,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Initialise Wine",
+        "UpdateStageDescription": "Create/upgrade the 64-bit Wine prefix",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all; /usr/bin/wineboot --init --update\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Wine Runtimes",
+        "UpdateStageDescription": "Visual C++ 2019 runtime used by the game and MelonLoader",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullRootDir}}\\\" && rm -f winetricks; wget -q https://raw.githubusercontent.com/Winetricks/winetricks/refs/tags/20260125/src/winetricks && chmod +x winetricks; export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all; xvfb-run -a ./winetricks -q vcrun2019 > winetricks_log.txt 2>&1\"",
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Wine .NET 6 Desktop Runtime",
+        "UpdateStageDescription": "IL2CPP MelonLoader needs the .NET 6 desktop runtime",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd \\\"{{$FullRootDir}}\\\" && export WINEPREFIX=\\\"{{$FullRootDir}}.wine\\\" WINEARCH=win64 WINEDEBUG=-all; xvfb-run -a ./winetricks -q dotnetdesktop6 >> winetricks_log.txt 2>&1\"",
+        "SkipOnFailure": false,
+        "UpdateSourceConditionSetting": "GameRuntime",
+        "UpdateSourceConditionValue": "public"
+    }
+]
