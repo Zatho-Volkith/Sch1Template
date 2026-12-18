@@ -1,0 +1,8 @@
+Meta.DisplayName=Demo
+Meta.ConfigManifest=democonfig.json
+Meta.MetaConfigManifest=demometaconfig.json
+App.CommandLineArgs={{$PlatformArgs}} {{$FormattedArgs}} {{CustomArgs}}
+App.Ports=@IncludeJson[demoports.json]
+App.PrimaryApplicationPortRef=GamePort
+App.UpdateSources=@IncludeJson[demoupdates.json]
+App.PreStartStages=@IncludeJson[demostart.json]

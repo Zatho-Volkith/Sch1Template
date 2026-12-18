@@ -1,0 +1,4 @@
+[
+    {"DisplayName": "Branch", "FieldName": "Branch", "InputType": "enum", "ParamFieldName": "Branch", "DefaultValue": "public", "EnumValues": {"public": "Public", "beta": "Beta"}},
+    {"DisplayName": "Version", "FieldName": "Version", "InputType": "text", "ParamFieldName": "Version", "DefaultValue": "", "EnumValues": {}}
+]

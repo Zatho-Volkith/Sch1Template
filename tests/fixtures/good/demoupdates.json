@@ -1,0 +1,4 @@
+[
+    {"UpdateStageName": "Download", "UpdateSourcePlatform": "All", "UpdateSource": "SteamCMD", "UpdateSourceData": "1", "UpdateSourceArgs": "1", "UpdateSourceVersion": "{{Branch}}", "SkipOnFailure": false},
+    {"UpdateStageName": "Beta only", "UpdateSourcePlatform": "Linux", "UpdateSource": "Executable", "UpdateSourceData": "/bin/bash", "UpdateSourceArgs": "-c \"echo {{Version}} {{$FullBaseDir}}\"", "UpdateSourceConditionSetting": "Branch", "UpdateSourceConditionValue": "beta", "SkipOnFailure": true}
+]
