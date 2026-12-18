@@ -1,3 +1,5 @@
 # AMP only reads .kvp module files with Windows (CRLF) line endings,
 # so store them byte-for-byte with no line-ending conversion.
 *.kvp -text
+# Windows batch files need CRLF too.
+*.bat -text
